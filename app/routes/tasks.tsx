@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import styles from "./tasks.module.css";
 
 type Task = {
   id: number;
@@ -42,26 +43,29 @@ export default function Tasks() {
   const done = tasks.filter(t => t.done).length;
 
   return (
-    <div>
+    <div className={styles.container}>
       <h1>//TODO list</h1>
-      <p>{done} out of {tasks.length} tasks done</p>
+      <p className={styles.counter}>{done} out of {tasks.length} tasks done</p>
 
-      <input
-        value={input}
-        onChange={e => setInput(e.target.value)}
-        onKeyDown={e => e.key === "Enter" && handleAdd()}
-        placeholder="New task..."
-      />
-      <button onClick={handleAdd}>Add</button>
+      <div className={styles.inputRow}>
+        <input
+          className={styles.input}
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && handleAdd()}
+          placeholder="New task..."
+        />
+        <button className={styles.addBtn} onClick={handleAdd}>Add</button>
+      </div>
 
-      <ul>
+      <ul className={styles.list}>
         {tasks.map(task => (
-          <li key={task.id}>
-            <Link to={`/tasks/${task.id}`}>{task.text}</Link>
-            <button onClick={() => handleToggle(task.id)}>
+          <li key={task.id} className={`${styles.item} ${task.done ? styles.done : ""}`}>
+            <Link to={`/tasks/${task.id}`} className={styles.link}>{task.text}</Link>
+            <button className={styles.btn} onClick={() => handleToggle(task.id)}>
               {task.done ? "↩" : "✓"}
             </button>
-            <button onClick={() => handleDelete(task.id)}>✕</button>
+            <button className={styles.btn} onClick={() => handleDelete(task.id)}>✕</button>
           </li>
         ))}
       </ul>

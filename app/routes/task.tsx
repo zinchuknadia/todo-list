@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router";
+import styles from "./task.module.css";
 
 type Task = {
   id: number;
@@ -15,18 +16,18 @@ export default function Task() {
 
   if (!task) {
     return (
-      <div>
+      <div className={styles.container}>
         <p>No task found</p>
-        <Link to="/tasks">← Back to list</Link>
+        <Link to="/tasks" className={styles.back}>← Back to list</Link>
       </div>
     );
   }
 
   return (
-    <div>
-      <h1>{task.text}</h1>
-      <p>Status: {task.done ? "Done ✓" : "In progress"}</p>
-      <Link to="/tasks">← Back to list</Link>
+    <div className={styles.container}>
+      <h1 className={styles.title}>{task.text}</h1>
+      <p className={styles.status}>Status: {task.done ? "Done ✓" : "In progress"}</p>
+      <Link to="/tasks" className={styles.back}>← Back to list</Link>
     </div>
   );
 }

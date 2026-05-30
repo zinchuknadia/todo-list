@@ -1,0 +1,25 @@
+.container {
+  max-width: 600px;
+  margin: 60px auto;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.status {
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.back {
+  color: #1a1a1a;
+  text-decoration: none;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+.back:hover {
+  color: #e05a2b;
+  border-color: #e05a2b;
+}
