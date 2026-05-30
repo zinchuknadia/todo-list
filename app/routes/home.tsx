@@ -1,13 +1,11 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
-
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
-}
+import { Link } from "react-router";
+import styles from "./home.module.css";
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Home</h1>
+      <Link to="/tasks" className={styles.link}>Go to task list</Link>
+    </div>
+  );
 }
